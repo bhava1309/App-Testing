@@ -1,0 +1,31 @@
+{
+  "name": "pawpal-appium-e2e",
+  "version": "1.0.0",
+  "description": "Complete E2E Appium Mobile Tests for PawPal Android Application with Excel Report Generation",
+  "main": "tests/runner.js",
+  "scripts": {
+    "setup": "bash setup.sh",
+    "test": "node tests/runner.js",
+    "report": "node reports/generate_report.js"
+  },
+  "keywords": [
+    "appium",
+    "testing",
+    "android",
+    "e2e",
+    "webdriverio",
+    "excel",
+    "report"
+  ],
+  "author": "PawPal QA Team",
+  "license": "MIT",
+  "dependencies": {
+    "appium": "^2.10.3",
+    "dayjs": "^1.11.10",
+    "exceljs": "^4.4.0",
+    "webdriverio": "^8.32.4"
+  },
+  "devDependencies": {
+    "appium-uiautomator2-driver": "^2.45.0"
+  }
+}

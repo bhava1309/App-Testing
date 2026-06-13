@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>PawPal - Complete Pet Care Platform</title>
+  <meta name="description" content="PawPal is a complete pet care platform for health tracking, appointments, caregivers, community, adoption, travel, expenses, and AI pet chat.">
+  <meta name="theme-color" content="#6C63FF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PawPal">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #6C63FF;
+      --primary-dark: #574ee0;
+      --secondary: #FF6584;
+      --accent: #4FD1C5;
+      --orange: #FF8A3D;
+      --green: #18A058;
+      --yellow: #F6B93B;
+      --light: #F8F9FA;
+      --dark: #212529;
+      --gray: #6C757D;
+      --line: #E9ECEF;
+      --card: #FFFFFF;
+      --shadow: 0 10px 30px rgba(33, 37, 41, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: Poppins, Nunito, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--dark);
+      background: #f5f6fb;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top);
+    }
+    button, input, select, textarea { font: inherit; }
+    button, a { cursor: pointer; }
+    img { max-width: 100%; display: block; }
+
+    .navbar {
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 14px clamp(16px, 4vw, 42px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      backdrop-filter: blur(14px);
+    }
+    .logo {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a { text-decoration: none; color: var(--dark); font-weight: 650; transition: color 0.2s; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 800;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+    .btn-muted { background: var(--light); color: var(--dark); }
+    .btn-danger { background: var(--secondary); color: #fff; }
+    .btn-small { padding: 8px 12px; font-size: 0.86rem; }
+
+    .container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
+    .page { display: none; animation: fadeIn 0.25s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero {
+      min-height: calc(100vh - 84px);
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 32px;
+      background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(79,209,197,0.12));
+      border-radius: 0 0 28px 28px;
+      padding: clamp(28px, 6vw, 64px);
+      margin-top: -28px;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.08; margin-bottom: 18px; letter-spacing: 0; }
+    .hero p { color: var(--gray); font-size: 1.12rem; max-width: 650px; margin-bottom: 24px; }
+    .hero-image img { width: 100%; height: min(540px, 62vh); object-fit: cover; border-radius: 22px; box-shadow: 0 24px 54px rgba(0,0,0,0.16); }
+    .cta-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    .portfolio-grid, .grid-3, .grid-2, .pets-grid, .health-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .portfolio-grid, .grid-3, .pets-grid, .health-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .section-title { text-align: center; margin: 14px auto 28px; max-width: 760px; }
+    .section-title h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 8px; }
+    .section-title p { color: var(--gray); }
+    .card, .pet-card, .health-card, .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(233,236,239,0.9);
+      overflow: hidden;
+    }
+    .card, .health-card, .panel { padding: 22px; }
+    .card h3, .health-card h3, .health-card h4 { margin-bottom: 8px; }
+    .muted { color: var(--gray); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; background: #f0efff; color: var(--primary); padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; }
+
+    .form-shell { max-width: 760px; margin: 0 auto; }
+    .form-card { background: #fff; border-radius: 22px; box-shadow: var(--shadow); padding: clamp(22px, 4vw, 34px); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: 750; margin-bottom: 7px; color: var(--dark); }
+    .form-control {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: #fff;
+      min-height: 48px;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(108,99,255,0.1); }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .sidebar { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; position: sticky; top: 92px; }
+    .sidebar-menu { list-style: none; margin: 12px 0 22px; }
+    .sidebar-menu li { margin-bottom: 8px; }
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--dark);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+    .sidebar-menu a:hover { background: #f0efff; color: var(--primary); }
+
+    .pet-card .pet-image { height: 210px; background: var(--light); overflow: hidden; }
+    .pet-card .pet-image img { width: 100%; height: 100%; object-fit: cover; }
+    .pet-info { padding: 18px; }
+    .pet-info h3 { margin-bottom: 6px; }
+    .pet-meta { display: flex; flex-wrap: wrap; gap: 10px 16px; color: var(--gray); font-size: 0.92rem; margin: 8px 0 12px; }
+    .pet-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stat { background: var(--light); border-radius: 12px; padding: 12px; }
+    .stat small { color: var(--gray); display: block; }
+    .stat strong { display: block; font-size: 1.05rem; }
+    .pet-icon-large { width: 82px; height: 82px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; display: grid; place-items: center; font-size: 2.1rem; box-shadow: var(--shadow); }
+
+    .health-list { list-style: none; display: grid; gap: 12px; }
+    .health-list li { background: var(--light); border-radius: 12px; padding: 13px; display: grid; gap: 4px; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; margin-top: 12px; }
+    .calendar-day, .calendar-date { text-align: center; padding: 8px 3px; border-radius: 10px; }
+    .calendar-day { font-weight: 800; color: var(--gray); font-size: 0.85rem; }
+    .calendar-date { background: var(--light); border: none; min-height: 40px; }
+    .calendar-date.has-event { background: #fff1f4; color: var(--secondary); font-weight: 900; }
+    .calendar-date.active { background: var(--primary); color: #fff; }
+    .calendar-event { margin-top: 12px; padding: 12px; border-radius: 12px; background: #f0efff; color: var(--primary); font-weight: 750; }
+
+    .map-box {
+      min-height: 230px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, #e8fbf8, #f2efff);
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      text-align: center;
+    }
+    .map-box::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      background:
+        linear-gradient(90deg, rgba(108,99,255,0.12) 1px, transparent 1px),
+        linear-gradient(rgba(108,99,255,0.12) 1px, transparent 1px);
+      background-size: 42px 42px;
+      border-radius: 12px;
+    }
+    .map-pin { position: relative; z-index: 1; background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 16px; max-width: 380px; }
+    .map-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      z-index: 0;
+      filter: saturate(0.98);
+    }
+    .map-box.has-live-map::before { display: none; }
+    .map-box.has-live-map .map-pin { margin: 18px; justify-self: start; align-self: end; text-align: left; }
+    .map-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gray); background: linear-gradient(135deg, #e8fbf8, #f2efff); }
+
+    .post { background: #fff; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; background: var(--light); }
+    .post-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+    .post-images img { height: 170px; width: 100%; object-fit: cover; border-radius: 12px; }
+    .post-actions { display: flex; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .comments { display: none; margin-top: 12px; background: var(--light); padding: 12px; border-radius: 12px; }
+    .comments.open { display: block; }
+    .comment-row { display: flex; gap: 8px; margin-top: 10px; }
+
+    .chatbot {
+      position: fixed;
+      right: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 1200;
+    }
+    .chat-window {
+      display: none;
+      width: min(360px, calc(100vw - 32px));
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.24);
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--line);
+    }
+    .chat-window.open { display: block; }
+    .chat-head { background: var(--primary); color: #fff; padding: 14px 16px; font-weight: 850; display: flex; justify-content: space-between; align-items: center; }
+    .chat-body { height: 280px; overflow: auto; padding: 14px; display: grid; gap: 10px; align-content: start; }
+    .bubble { max-width: 88%; padding: 10px 12px; border-radius: 14px; background: var(--light); }
+    .bubble.user { justify-self: end; background: #f0efff; color: var(--primary); }
+    .bubble { white-space: pre-line; }
+    .chat-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+    .chat-toggle { width: 62px; height: 62px; border-radius: 50%; border: none; background: var(--primary); color: #fff; box-shadow: var(--shadow); font-size: 1.4rem; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal.open { display: flex; }
+    .modal-card { width: min(620px, 100%); max-height: 88vh; overflow: auto; background: #fff; border-radius: 22px; padding: 24px; box-shadow: 0 28px 80px rgba(0,0,0,0.25); }
+    .modal-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 14px; }
+    .close { background: transparent; border: none; font-size: 1.4rem; color: var(--gray); }
+    .video-call {
+      background: #111827;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .video-call video { width: 100%; height: 360px; object-fit: cover; background: #111827; }
+    .video-status {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(0,0,0,0.62);
+      border-radius: 14px;
+      padding: 12px;
+      color: #fff;
+    }
+
+    .toast { position: fixed; top: 86px; left: 50%; transform: translateX(-50%); z-index: 2500; background: var(--dark); color: #fff; padding: 12px 18px; border-radius: 999px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+    .toast.show { opacity: 1; }
+    body.details-only .nav-links { display: none; }
+    .app-bottom-nav { display: none; }
+
+    @media (max-width: 900px) {
+      .hero, .dashboard, .grid-2 { grid-template-columns: 1fr; }
+      .portfolio-grid, .grid-3, .pets-grid, .health-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sidebar { position: static; }
+      .nav-links { gap: 10px; font-size: 0.92rem; }
+    }
+    @media (max-width: 640px) {
+      body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); background: #fff; }
+      .navbar { min-height: 58px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+      .logo { font-size: 1.35rem; }
+      .nav-links { display: none; }
+      body.details-only .nav-links { display: none; }
+      .container { width: min(100% - 24px, 1180px); padding: 18px 0 32px; }
+      .hero {
+        min-height: auto;
+        border-radius: 0 0 20px 20px;
+        padding: 24px 18px 20px;
+        gap: 20px;
+      }
+      .hero h1 { font-size: clamp(2rem, 12vw, 3rem); }
+      .hero p { font-size: 1rem; }
+      .hero-image img { height: 280px; border-radius: 18px; }
+      .portfolio-grid, .grid-3, .pets-grid, .health-grid, .form-grid, .pet-stats { grid-template-columns: 1fr; }
+      .card, .health-card, .panel, .form-card { border-radius: 14px; padding: 18px; }
+      .pet-card { border-radius: 14px; }
+      .pet-card .pet-image { height: 190px; }
+      .section-title { margin: 8px auto 18px; text-align: left; }
+      .section-title h2 { font-size: 1.65rem; }
+      .cta-buttons { display: grid; grid-template-columns: 1fr; }
+      .btn { width: 100%; min-height: 46px; }
+      .modal { align-items: end; padding: 0; }
+      .modal-card {
+        width: 100%;
+        max-height: 88vh;
+        border-radius: 22px 22px 0 0;
+        padding-bottom: calc(24px + env(safe-area-inset-bottom));
+      }
+      .post-images { grid-template-columns: 1fr; }
+      .chatbot { right: 16px; bottom: calc(88px + env(safe-area-inset-bottom)); }
+      .chat-toggle { width: 56px; height: 56px; }
+      .chat-window { width: calc(100vw - 32px); }
+      .toast {
+        top: auto;
+        bottom: calc(92px + env(safe-area-inset-bottom));
+        width: calc(100% - 32px);
+        text-align: center;
+        border-radius: 14px;
+      }
+      .app-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1400;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 2px;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(255,255,255,0.98);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -12px 28px rgba(33,37,41,0.08);
+        backdrop-filter: blur(14px);
+      }
+      .app-bottom-nav a {
+        display: grid;
+        place-items: center;
+        gap: 3px;
+        min-width: 0;
+        min-height: 54px;
+        text-decoration: none;
+        color: var(--gray);
+        border-radius: 12px;
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+      .app-bottom-nav i { font-size: 1.08rem; }
+      .app-bottom-nav a.active { background: #f0efff; color: var(--primary); }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="logo" onclick="showPage('home')"><i class="fas fa-paw"></i> PawPal</a>
+    <div class="nav-links">
+      <a data-nav="dashboard" onclick="showPage('dashboard')">Dashboard</a>
+      <a data-nav="health" onclick="showPage('health')">Health</a>
+      <a data-nav="community" onclick="showPage('community')">Community</a>
+      <a data-nav="adoption" onclick="showPage('adoption')">Adoption</a>
+      <a data-nav="travel" onclick="showPage('travel')">Travel</a>
+      <a data-nav="doctors" onclick="showPage('doctors')">Doctor Appointment</a>
+      <a class="btn btn-primary btn-small" onclick="showPage('login')">Login</a>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <main>
+    <section class="container page active" id="home-page">
+      <div class="hero">
+        <div>
+          <span class="pill"><i class="fas fa-shield-heart"></i> Complete pet care in India</span>
+          <h1>Your Pet's Complete Care Companion</h1>
+          <p>PawPal brings pet profiles, BMI, vaccines, medicines, appointments, caregivers, community, adoption, travel, training, expenses, and PetChat AI into one professional platform.</p>
+          <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="showPage('login')"><i class="fas fa-arrow-right"></i> Get Started</button>
+            <button class="btn btn-secondary" onclick="showPage('dashboard')"><i class="fas fa-gauge"></i> View Portfolio</button>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1586671267731-da2cf3ceeb80?auto=format&fit=crop&w=1200&q=80" alt="Happy pet with owner">
+        </div>
+      </div>
+      <div class="portfolio-grid">
+        <div class="card"><h3><i class="fas fa-heartbeat" style="color:var(--secondary)"></i> Health Tracker</h3><p class="muted">BMI, vaccines, medicines, prescriptions, and appointment calendar.</p></div>
+        <div class="card"><h3><i class="fas fa-users" style="color:var(--primary)"></i> Community</h3><p class="muted">Share pet stories, comment on posts, and connect with owners across India.</p></div>
+        <div class="card"><h3><i class="fas fa-map-location-dot" style="color:var(--accent)"></i> India Travel</h3><p class="muted">Find pet-friendly hotels, restaurants, parks, clinics, and routes.</p></div>
+      </div>
+    </section>
+
+    <section class="container page" id="login-page">
+      <div class="form-shell">
+        <div class="section-title"><h2>Login Details</h2><p>Enter your details to continue to pet setup.</p></div>
+        <div class="form-card">
+          <div class="form-grid">
+            <div class="form-group"><label>Full Name</label><input class="form-control" id="owner-name" placeholder="Your name"></div>
+            <div class="form-group"><label>Phone Number</label><input class="form-control" id="owner-phone" placeholder="+91"></div>
+            <div class="form-group"><label>Email</label><input class="form-control" id="owner-email" type="email" placeholder="you@email.com"></div>
+            <div class="form-group"><label>Password</label><input class="form-control" id="owner-password" type="password" placeholder="Minimum 6 characters"></div>
+          </div>
+          <p class="muted" id="login-message" style="min-height:24px;margin-bottom:10px"></p>
+          <button class="btn btn-primary" id="continue-pet-details" type="button" style="width:100%" onclick="saveLogin(event)">Continue to Pet Details</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container page" id="onboarding-page">
+      <div class="form-shell">
+        <div class="section-title"><h2>Add Pet Profile</h2><p>Select pet type and enter breed, name, age, weight, location, and licence number.</p></div>
+        <div class="form-card">
+          <div class="form-grid">
+            <div class="form-group"><label>Pet Type</label><select class="form-control" id="pet-type" onchange="suggestBreed()"><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Parrot</option><option>Fish</option><option>Guinea Pig</option><option>Turtle</option><option>Hamster</option><option>Cow</option></select></div>
+            <div class="form-group"><label>Pet Breed</label><input class="form-control" id="pet-breed" placeholder="Labrador Retriever"></div>
+            <div class="form-group"><label>Pet Name</label><input class="form-control" id="pet-name" placeholder="Bruno"></div>
+            <div class="form-group"><label>Age</label><input class="form-control" id="pet-age" type="number" min="0" step="0.5" placeholder="3"></div>
+            <div class="form-group"><label>Weight (kg)</label><input class="form-control" id="pet-weight" type="number" min="0.1" step="0.1" placeholder="18"></div>
+            <div class="form-group"><label>Licence No.</label><input class="form-control" id="pet-licence" placeholder="CHN-PET-2026-1024"></div>
+            <div class="form-group"><label>Location in India</label><input class="form-control" id="pet-location" placeholder="Chennai, Tamil Nadu"></div>
+            <div class="form-group"><label>Health Concern</label><input class="form-control" id="pet-concern" placeholder="Weight control, skin care..."></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="savePet()">Calculate BMI & Open Dashboard</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container page" id="dashboard-page">
+      <div class="section-title"><h2>Your Pet Dashboard</h2><p>Manage pet profile, health, training, products, expenses, caregivers, and appointments.</p></div>
+      <div class="dashboard">
+        <aside class="sidebar">
+          <h3>My Pet</h3>
+          <ul class="sidebar-menu">
+            <li><a onclick="showPage('dashboard')"><i class="fas fa-paw"></i> <span id="side-pet-name">Bruno</span></a></li>
+            <li><a onclick="showPage('onboarding')"><i class="fas fa-plus-circle"></i> Add New Pet</a></li>
+          </ul>
+          <h3>Menu</h3>
+          <ul class="sidebar-menu">
+            <li><a onclick="showPage('health')"><i class="fas fa-heartbeat"></i> Health Tracker</a></li>
+            <li><a onclick="showPage('activity')"><i class="fas fa-running"></i> Activity Log</a></li>
+            <li><a onclick="showPage('training')"><i class="fas fa-graduation-cap"></i> Training</a></li>
+            <li><a onclick="showPage('products')"><i class="fas fa-bag-shopping"></i> Pet Products</a></li>
+            <li><a onclick="showPage('expenses')"><i class="fas fa-receipt"></i> Expenses</a></li>
+            <li><a onclick="showPage('caregivers')"><i class="fas fa-user-nurse"></i> Caregivers</a></li>
+          </ul>
+        </aside>
+        <div>
+          <div class="pet-card">
+            <div class="pet-image"><img id="dash-pet-img" src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=900&q=80" alt="Pet profile"></div>
+            <div class="pet-info">
+              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+                <div class="pet-icon-large" id="dash-pet-icon"><i class="fas fa-dog"></i></div>
+                <div>
+                  <h3 id="dash-name">Bruno</h3>
+                  <div class="pet-meta" id="dash-meta"></div>
+                </div>
+              </div>
+              <p id="dash-summary">Friendly pet profile ready for health tracking and care planning.</p>
+              <div class="pet-stats">
+                <div class="stat"><small>BMI Score</small><strong id="dash-bmi">2.4</strong></div>
+                <div class="stat"><small>Licence No.</small><strong id="dash-licence">CHN-PET-2026</strong></div>
+                <div class="stat"><small>Next Vaccine</small><strong>Rabies - 18 Jun</strong></div>
+              </div>
+              <div class="cta-buttons" style="margin-top:16px">
+                <button class="btn btn-primary" onclick="showPage('health')">Open Health Tracker</button>
+                <button class="btn btn-secondary" onclick="openGoogleMap(app.pet.location)">View Pet Location</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card"><h3>Upcoming Appointment</h3><p id="dash-next-appt" class="muted">Tap a calendar date in Health to schedule.</p></div>
+            <div class="card"><h3>Monthly Expenses</h3><p class="muted"><strong id="dash-expense">₹0</strong> tracked this month.</p></div>
+            <div class="card"><h3>PetChat AI</h3><p class="muted">Ask diet, symptoms, training, medicine, and vaccine doubts.</p><button class="btn btn-primary btn-small" onclick="toggleChat(true)">Open Chat</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container page" id="health-page">
+      <div class="section-title"><h2><span id="health-pet-icon"><i class="fas fa-dog"></i></span> Health Tracker</h2><p>BMI, vaccine details, medicine details, prescriptions, appointments, and location.</p></div>
+      <div class="health-grid">
+        <div class="health-card"><h4><i class="fas fa-weight-scale" style="color:var(--primary)"></i> BMI</h4><div class="stat"><small>Current BMI</small><strong id="health-bmi">2.4 Healthy</strong></div><p id="bmi-advice" class="muted" style="margin-top:10px"></p><button class="btn btn-secondary btn-small" onclick="showPage('onboarding')">Edit Pet Profile</button></div>
+        <div class="health-card"><h4><i class="fas fa-syringe" style="color:var(--primary)"></i> Vaccine Details</h4><ul class="health-list" id="vaccine-list"></ul><div class="cta-buttons"><input class="form-control" id="new-vaccine" placeholder="Vaccine name"><button class="btn btn-primary btn-small" onclick="addVaccine()">Add Vaccine</button></div></div>
+        <div class="health-card"><h4><i class="fas fa-prescription-bottle-alt" style="color:var(--secondary)"></i> Medicine Details</h4><ul class="health-list" id="medicine-list"></ul><div class="cta-buttons"><input class="form-control" id="new-medicine" placeholder="Medicine and dosage"><button class="btn btn-primary btn-small" onclick="addMedicine()">Add Medicine</button></div></div>
+        <div class="health-card"><h4><i class="fas fa-file-prescription" style="color:var(--green)"></i> Prescription</h4><textarea class="form-control" id="prescription-text" rows="5" placeholder="Doctor prescription notes"></textarea><button class="btn btn-primary" style="margin-top:10px;width:100%" onclick="savePrescription()">Save Prescription</button></div>
+        <div class="health-card"><h4><i class="fas fa-calendar-alt" style="color:var(--accent)"></i> Upcoming Appointments</h4><div class="calendar-grid" id="calendar-grid"></div><div class="calendar-event" id="calendar-event">Click a date to schedule an appointment.</div></div>
+        <div class="health-card"><h4><i class="fas fa-location-dot" style="color:var(--orange)"></i> Pet Location</h4><div class="map-box has-live-map"><iframe class="map-frame" id="pet-map-frame" title="Pet location map" loading="lazy"></iframe><div class="map-pin"><strong id="map-location">Chennai, Tamil Nadu</strong><p class="muted">Live Google Maps preview for this pet location.</p><button class="btn btn-primary btn-small" onclick="openGoogleMap(app.pet.location)">Open Google Map</button></div></div></div>
+      </div>
+    </section>
+
+    <section class="container page" id="activity-page">
+      <div class="section-title"><h2>Activity Log</h2><p>Track walks, play, sleep, meals, training, and daily care.</p></div>
+      <div class="grid-2">
+        <div class="panel"><h3>Log Activity</h3><div class="form-grid"><input class="form-control" id="activity-name" placeholder="Morning walk"><input class="form-control" id="activity-mins" type="number" placeholder="Minutes"></div><button class="btn btn-primary" onclick="addActivity()">Add Activity</button></div>
+        <div class="panel"><h3>Activity History</h3><ul class="health-list" id="activity-list"></ul></div>
+      </div>
+    </section>
+
+    <section class="container page" id="training-page">
+      <div class="section-title"><h2>Training Area</h2><p>Recommended training changes by pet type and breed.</p></div>
+      <div class="grid-3" id="training-list"></div>
+    </section>
+
+    <section class="container page" id="products-page">
+      <div class="section-title"><h2>Pet Playing Products</h2><p>Showcase products and place demo orders in Indian currency.</p></div>
+      <div class="pets-grid" id="product-list"></div>
+    </section>
+
+    <section class="container page" id="expenses-page">
+      <div class="section-title"><h2>Expense Tracker</h2><p>Add expenses and view all spending in Indian currency.</p></div>
+      <div class="grid-2">
+        <div class="panel"><h3>Add Expense</h3><div class="form-grid"><input class="form-control" id="expense-title" placeholder="Vet visit"><input class="form-control" id="expense-amount" type="number" placeholder="Amount in ₹"></div><button class="btn btn-primary" onclick="addExpense()">Add Expense</button></div>
+        <div class="panel"><h3>View Expenses</h3><p class="muted">Total: <strong id="expense-total">₹0</strong></p><ul class="health-list" id="expense-list"></ul></div>
+      </div>
+    </section>
+
+    <section class="container page" id="caregivers-page">
+      <div class="section-title"><h2>Pet Caregiver Finder</h2><p>Find trusted pet sitters, walkers, groomers, trainers, and boarding homes in India.</p></div>
+      <div class="panel"><div class="form-grid"><input class="form-control" id="care-location" placeholder="Your location, e.g. Chennai"><select class="form-control" id="care-service"><option>Any Service</option><option>Pet Sitter</option><option>Dog Walker</option><option>Boarding</option><option>Trainer</option><option>Groomer</option></select></div><button class="btn btn-primary" onclick="renderCaregivers()">Search</button></div>
+      <div class="pets-grid" id="caregiver-list"></div>
+    </section>
+
+    <section class="container page" id="community-page">
+      <div class="section-title"><h2>Pet Community</h2><p>Connect with other pet owners, share stories and get advice.</p></div>
+      <div class="panel" style="margin-bottom:18px"><textarea class="form-control" id="new-post" rows="3" placeholder="Share something with the pet community..."></textarea><button class="btn btn-primary" style="margin-top:10px" onclick="addPost()">Post</button></div>
+      <div id="community-feed"></div>
+    </section>
+
+    <section class="container page" id="adoption-page">
+      <div class="section-title"><h2>Pet Adoption</h2><p>Find pets from shelters and schedule a visit to meet them.</p></div>
+      <div class="pets-grid" id="adoption-list"></div>
+    </section>
+
+    <section class="container page" id="travel-page">
+      <div class="section-title"><h2>Pet-Friendly Travel</h2><p>Discover hotels, restaurants, and parks that welcome your furry friends.</p></div>
+      <div class="panel"><div class="form-grid"><input class="form-control" id="travel-location" placeholder="Enter Indian city, e.g. Bengaluru"><select class="form-control" id="travel-type"><option>All Places</option><option>Hotels</option><option>Restaurants</option><option>Parks</option></select></div><button class="btn btn-primary" onclick="renderTravel()">Search</button></div>
+      <div class="map-box has-live-map" style="margin-top:18px"><iframe class="map-frame" id="travel-map-frame" title="Pet friendly travel map" loading="lazy"></iframe><div class="map-pin"><strong id="travel-map-title">India pet-friendly places</strong><p class="muted">Search a city to see hotel, restaurant, and park suggestions.</p></div></div>
+      <div class="pets-grid" id="travel-results"></div>
+    </section>
+
+    <section class="container page" id="doctors-page">
+      <div class="section-title"><h2>Doctor Appointment</h2><p>View vet portfolios, choose clinic or video consultation, and book online/offline slots.</p></div>
+      <div class="pets-grid" id="doctor-list"></div>
+    </section>
+  </main>
+
+  <nav class="app-bottom-nav" aria-label="Mobile app navigation">
+    <a data-nav="home" onclick="showPage('home')"><i class="fas fa-house"></i><span>Home</span></a>
+    <a data-nav="dashboard" onclick="showPage('dashboard')"><i class="fas fa-gauge"></i><span>Dash</span></a>
+    <a data-nav="health" onclick="showPage('health')"><i class="fas fa-heartbeat"></i><span>Health</span></a>
+    <a data-nav="travel" onclick="showPage('travel')"><i class="fas fa-map-location-dot"></i><span>Travel</span></a>
+    <a data-nav="doctors" onclick="showPage('doctors')"><i class="fas fa-user-doctor"></i><span>Vets</span></a>
+  </nav>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="modal-title">Details</h3><button class="close" onclick="closeModal()">&times;</button></div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="chatbot">
+    <div class="chat-window" id="chat-window">
+      <div class="chat-head"><span><i class="fas fa-robot"></i> PetChat AI</span><button class="close" style="color:#fff" onclick="toggleChat(false)">&times;</button></div>
+      <div class="chat-body" id="chat-body"><div class="bubble">Hi, I am PetChat. Ask me about diet, symptoms, vaccine, training, medicine, or travel for your pet.</div></div>
+      <div class="chat-input"><input class="form-control" id="chat-input" placeholder="Ask about your pet..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn btn-primary btn-small" onclick="sendChat()">Send</button></div>
+    </div>
+    <button class="chat-toggle" onclick="toggleChat()"><i class="fas fa-comment-medical"></i></button>
+  </div>
+
+  <script>
+    const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+    let activeCameraStream = null;
+
+    const app = {
+      owner: { name: 'Guest', phone: '', email: '' },
+      pet: { type: 'Dog', breed: 'Labrador Retriever', name: 'Bruno', age: 3, weight: 18, licence: 'CHN-PET-2026-1024', location: 'Chennai, Tamil Nadu', concern: 'Weight control' },
+      loggedIn: false,
+      profileComplete: true,
+      vaccines: ['Rabies - due 18 Jun 2026', 'DHPP - due 24 Jul 2026', 'Leptospirosis - due 15 Aug 2026'],
+      medicines: ['Omega-3 syrup - 5ml after breakfast', 'Flea and tick tablet - monthly'],
+      prescription: '',
+      expenses: [{ title: 'Vet visit', amount: 1200 }, { title: 'Dog food', amount: 2450 }, { title: 'Toy order', amount: 499 }],
+      activities: ['Today - Morning walk - 35 mins', 'Yesterday - Fetch play - 25 mins', '18 May - Grooming - 40 mins'],
+      appointment: ''
+    };
+
+    const typeIcons = { Dog: 'fa-dog', Cat: 'fa-cat', Rabbit: 'fa-paw', Parrot: 'fa-dove', Fish: 'fa-fish', 'Guinea Pig': 'fa-paw', Turtle: 'fa-shield', Hamster: 'fa-paw', Cow: 'fa-cow' };
+    const breedSuggest = { Dog: 'Labrador Retriever', Cat: 'Indian Billi / Domestic Shorthair', Rabbit: 'New Zealand White', Parrot: 'Alexandrine Parakeet', Fish: 'Goldfish', 'Guinea Pig': 'Abyssinian', Turtle: 'Indian Flapshell Turtle', Hamster: 'Syrian Hamster', Cow: 'Gir' };
+    const petImages = { Dog: 'https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=900&q=80', Cat: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80', Rabbit: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80', Parrot: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80', Fish: 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=900&q=80' };
+
+    const doctors = [
+      { name: 'Dr. Priya Sharma', degree: 'BVSc & AH, MVSc Medicine', exp: 12, rating: 4.9, city: 'Chennai', clinic: 'PawLife Veterinary Clinic, Adyar', phone: '+91 98765 12001', photo: 'https://randomuser.me/api/portraits/women/44.jpg' },
+      { name: 'Dr. Arjun Kumar', degree: 'BVSc, PhD Veterinary Surgery', exp: 9, rating: 4.8, city: 'Mumbai', clinic: 'Happy Tails Clinic, Bandra', phone: '+91 98765 12002', photo: 'https://randomuser.me/api/portraits/men/32.jpg' },
+      { name: 'Dr. Meera Nair', degree: 'MVSc Small Animal Medicine', exp: 15, rating: 5.0, city: 'Bengaluru', clinic: 'Companion Care Hospital, Indiranagar', phone: '+91 98765 12003', photo: 'https://randomuser.me/api/portraits/women/65.jpg' },
+      { name: 'Dr. Ravi Patel', degree: 'BVSc, Veterinary Nutrition', exp: 7, rating: 4.7, city: 'Ahmedabad', clinic: 'PetWell Clinic, Navrangpura', phone: '+91 98765 12004', photo: 'https://randomuser.me/api/portraits/men/45.jpg' },
+      { name: 'Dr. Ananya Rao', degree: 'MVSc Surgery & Radiology', exp: 11, rating: 4.9, city: 'Hyderabad', clinic: 'Urban Vets, Jubilee Hills', phone: '+91 98765 12005', photo: 'https://randomuser.me/api/portraits/women/68.jpg' },
+      { name: 'Dr. Farhan Ali', degree: 'BVSc Exotic Animal Care', exp: 8, rating: 4.8, city: 'Delhi', clinic: 'All Pets Clinic, Saket', phone: '+91 98765 12006', photo: 'https://randomuser.me/api/portraits/men/66.jpg' }
+    ];
+
+    const caregivers = [
+      { name: 'Sarah Miller', role: 'Pet Sitter', rating: 4.9, city: 'Chennai', contact: '+91 90031 11101', price: 800, img: 'https://randomuser.me/api/portraits/women/12.jpg', bio: 'Senior pet care, medicines, and home visits.' },
+      { name: 'David Wilson', role: 'Dog Walker', rating: 4.8, city: 'Mumbai', contact: '+91 90031 11102', price: 450, img: 'https://randomuser.me/api/portraits/men/19.jpg', bio: 'GPS-tracked walks and photo updates.' },
+      { name: 'Jessica Chen', role: 'Boarding', rating: 4.7, city: 'Bengaluru', contact: '+91 90031 11103', price: 1200, img: 'https://randomuser.me/api/portraits/women/22.jpg', bio: 'Home boarding with fenced play area.' },
+      { name: 'Neha Iyer', role: 'Groomer', rating: 4.9, city: 'Hyderabad', contact: '+91 90031 11104', price: 999, img: 'https://randomuser.me/api/portraits/women/29.jpg', bio: 'Bath, nail trim, de-shedding, and coat care.' },
+      { name: 'Karan Mehta', role: 'Trainer', rating: 4.8, city: 'Delhi', contact: '+91 90031 11105', price: 1500, img: 'https://randomuser.me/api/portraits/men/23.jpg', bio: 'Positive reinforcement obedience trainer.' },
+      { name: 'Asha Thomas', role: 'Pet Sitter', rating: 4.9, city: 'Kochi', contact: '+91 90031 11106', price: 700, img: 'https://randomuser.me/api/portraits/women/31.jpg', bio: 'Daily visits, feeding, and live updates.' }
+    ];
+
+    const products = [
+      { name: 'Durable Chew Toy', price: 499, img: 'https://images.unsplash.com/photo-1601758064224-c3c13466f4a1?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Interactive Puzzle Feeder', price: 899, img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Cat Feather Wand', price: 299, img: 'https://images.unsplash.com/photo-1545249390-6bdfa286032f?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Pet Ball Launcher', price: 1499, img: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Soft Harness', price: 749, img: 'https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Travel Water Bottle', price: 599, img: 'https://images.unsplash.com/photo-1525253013412-55c1a69a5738?auto=format&fit=crop&w=900&q=80' }
+    ];
+
+    const cityCoords = {
+      chennai: { lat: 13.0827, lon: 80.2707 },
+      bengaluru: { lat: 12.9716, lon: 77.5946 },
+      bangalore: { lat: 12.9716, lon: 77.5946 },
+      mumbai: { lat: 19.0760, lon: 72.8777 },
+      delhi: { lat: 28.6139, lon: 77.2090 },
+      hyderabad: { lat: 17.3850, lon: 78.4867 },
+      pune: { lat: 18.5204, lon: 73.8567 },
+      kochi: { lat: 9.9312, lon: 76.2673 },
+      ahmedabad: { lat: 23.0225, lon: 72.5714 }
+    };
+
+    const adoptionPets = [
+      { name: 'Max', type: 'Dog', breed: 'Labrador Mix', age: '2 years', city: 'Chennai', img: 'https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Luna', type: 'Cat', breed: 'Domestic Shorthair', age: '1 year', city: 'Bengaluru', img: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Rocky', type: 'Dog', breed: 'Boxer Mix', age: '4 years', city: 'Mumbai', img: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Mithu', type: 'Parrot', breed: 'Alexandrine Parakeet', age: '8 months', city: 'Delhi', img: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Coco', type: 'Rabbit', breed: 'New Zealand White', age: '1.5 years', city: 'Pune', img: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80' },
+      { name: 'Sheru', type: 'Dog', breed: 'Indian Spitz', age: '3 years', city: 'Hyderabad', img: 'https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=900&q=80' }
+    ];
+
+    const posts = [
+      { user: 'Anika Rao', time: '2 hours ago', text: 'My Labrador finally learned stay today. Any tips for improving recall in busy parks?', img: 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80', comments: ['Use a long leash first.', 'High-value treats helped my dog.'] },
+      { user: 'Rahul Menon', time: '5 hours ago', text: 'Found a pet-friendly cafe in Bengaluru with a separate dog menu. PawPal travel helped a lot.', img: 'https://images.unsplash.com/photo-1601758003122-53c40e686a19?auto=format&fit=crop&w=900&q=80', comments: ['Please share location.', 'Looks lovely.'] },
+      { user: 'Meera Shah', time: 'Yesterday', text: 'My cat hates medicine time. What is the easiest way to give syrup?', img: 'https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&w=900&q=80', comments: ['Try a syringe from the side of mouth.', 'Ask vet if it can mix with food.'] },
+      { user: 'Vikram S', time: '2 days ago', text: 'Booked an online vet slot for my beagle through PawPal. The prescription section made the follow-up easy.', img: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80', comments: ['That is useful.', 'Which doctor did you choose?'] },
+      { user: 'Nisha Kapoor', time: '3 days ago', text: 'Looking for rabbit-safe play products in Pune. Please suggest toys that do not have sharp plastic edges.', img: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=80', comments: ['Try hay tunnels.', 'Puzzle mats work well.'] }
+    ];
+
+    const apiBase = (() => {
+      const saved = localStorage.getItem('pawpal.apiBase');
+      if(saved) return saved.replace(/\/$/, '');
+      if(location.protocol.startsWith('http') && ['localhost', '127.0.0.1'].includes(location.hostname)) return location.origin;
+      return '';
+    })();
+    let backendSyncTimer = null;
+
+    function currentState() {
+      return {
+        owner: app.owner,
+        pet: app.pet,
+        loggedIn: app.loggedIn,
+        profileComplete: app.profileComplete,
+        vaccines: app.vaccines,
+        medicines: app.medicines,
+        prescription: app.prescription,
+        expenses: app.expenses,
+        activities: app.activities,
+        appointment: app.appointment,
+        posts
+      };
+    }
+
+    function applyState(state) {
+      if(!state || typeof state !== 'object') return;
+      if(state.owner) app.owner = { ...app.owner, ...state.owner };
+      if(state.pet) app.pet = { ...app.pet, ...state.pet };
+      ['loggedIn', 'profileComplete'].forEach(key => {
+        if(typeof state[key] === 'boolean') app[key] = state[key];
+      });
+      ['vaccines', 'medicines', 'expenses', 'activities'].forEach(key => {
+        if(Array.isArray(state[key])) app[key] = state[key];
+      });
+      if(typeof state.prescription === 'string') app.prescription = state.prescription;
+      if(typeof state.appointment === 'string') app.appointment = state.appointment;
+      if(Array.isArray(state.posts)) posts.splice(0, posts.length, ...state.posts);
+    }
+
+    async function apiRequest(path, options = {}) {
+      if(!apiBase) return null;
+      try {
+        const response = await fetch(`${apiBase}${path}`, {
+          ...options,
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }
+        });
+        if(!response.ok) throw new Error(`Backend returned ${response.status}`);
+        return response.status === 204 ? null : response.json();
+      } catch(error) {
+        return null;
+      }
+    }
+
+    function syncBackendSoon() {
+      if(!apiBase) return;
+      clearTimeout(backendSyncTimer);
+      backendSyncTimer = setTimeout(() => {
+        apiRequest('/api/state', { method: 'PUT', body: JSON.stringify(currentState()) });
+      }, 300);
+    }
+
+    async function initBackend() {
+      const state = await apiRequest('/api/state');
+      if(state) {
+        applyState(state);
+        persistLocal();
+        hydrateInputs();
+        renderAll();
+      }
+    }
+
+    function logBackend(path, payload) {
+      apiRequest(path, { method: 'POST', body: JSON.stringify(payload) });
+    }
+
+    function showPage(pageId) {
+      const protectedPages = ['dashboard', 'health', 'activity', 'training', 'products', 'expenses', 'caregivers', 'community', 'adoption', 'travel', 'doctors'];
+      if(protectedPages.includes(pageId) && !app.loggedIn) {
+        pageId = 'login';
+        toast('Please login first.');
+      } else if(protectedPages.includes(pageId) && !app.profileComplete) {
+        pageId = 'onboarding';
+        toast('Please complete pet details first.');
+      }
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      const page = document.getElementById(pageId + '-page');
+      if(page) page.classList.add('active');
+      document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === pageId));
+      updateAccessState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function saveLogin(event) {
+      if(event) event.preventDefault();
+      app.owner.name = val('owner-name') || 'Guest';
+      app.owner.phone = val('owner-phone');
+      app.owner.email = val('owner-email');
+      const loginMessage = document.getElementById('login-message');
+      if(!app.owner.email) app.owner.email = 'guest@pawpal.in';
+      if(loginMessage) loginMessage.textContent = '';
+      app.loggedIn = true;
+      app.profileComplete = false;
+      persist();
+      logBackend('/api/login', { owner: app.owner });
+      updateAccessState();
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById('onboarding-page').classList.add('active');
+      document.querySelectorAll('[data-nav]').forEach(a => a.classList.remove('active'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+      toast('Login saved. Complete pet details.');
+    }
+
+    function openPetDetails(event) {
+      saveLogin(event);
+    }
+
+    function suggestBreed() { document.getElementById('pet-breed').value = breedSuggest[val('pet-type')] || ''; }
+
+    function savePet() {
+      app.pet = {
+        type: val('pet-type'), breed: val('pet-breed') || breedSuggest[val('pet-type')] || 'Mixed',
+        name: val('pet-name') || 'Bruno', age: Number(val('pet-age')) || 3, weight: Number(val('pet-weight')) || 18,
+        licence: val('pet-licence') || 'CHN-PET-2026-1024', location: val('pet-location') || 'Chennai, Tamil Nadu',
+        concern: val('pet-concern') || 'General wellness'
+      };
+      app.profileComplete = true;
+      persist();
+      renderAll();
+      showPage('dashboard');
+      toast('Pet profile added and BMI calculated.');
+    }
+
+    function calcBMI() {
+      const ideal = { Dog: 15, Cat: 5, Rabbit: 2.5, Parrot: 0.4, Fish: 0.05, 'Guinea Pig': 0.9, Turtle: 1.5, Hamster: 0.12, Cow: 400 }[app.pet.type] || 15;
+      const ageFactor = app.pet.age < 1 ? 0.75 : app.pet.age > 8 ? 1.1 : 1;
+      const score = Math.round((app.pet.weight / Math.pow(ideal * ageFactor, 2)) * 100) / 10;
+      const status = score < 1.5 ? 'Underweight' : score < 2.8 ? 'Healthy' : score < 3.8 ? 'Overweight' : 'Obese';
+      return { score, status, ideal: Math.round(ideal * ageFactor * 10) / 10 };
+    }
+
+    function renderAll() {
+      renderProfile(); renderHealth(); renderCalendar(); renderTraining(); renderProducts(); renderExpenses(); renderCaregivers(); renderCommunity(); renderAdoption(); renderTravel(); renderDoctors(); renderActivities();
+    }
+
+    function renderProfile() {
+      const bmi = calcBMI();
+      const icon = typeIcons[app.pet.type] || 'fa-paw';
+      setText('side-pet-name', app.pet.name);
+      setText('dash-name', app.pet.name);
+      setText('dash-bmi', `${bmi.score} ${bmi.status}`);
+      setText('dash-licence', app.pet.licence);
+      setText('dash-summary', `${app.pet.name} is a ${app.pet.age} year old ${app.pet.breed}. Main care focus: ${app.pet.concern}.`);
+      setText('map-location', app.pet.location);
+      updateMapFrame('pet-map-frame', `${app.pet.location}, India`);
+      setText('dash-next-appt', app.appointment || 'Tap a calendar date in Health to schedule.');
+      document.getElementById('dash-meta').innerHTML = `<span><i class="fas ${icon}"></i> ${app.pet.type} - ${app.pet.breed}</span><span><i class="fas fa-birthday-cake"></i> ${app.pet.age} years</span><span><i class="fas fa-weight-scale"></i> ${app.pet.weight} kg</span><span><i class="fas fa-map-marker-alt"></i> ${app.pet.location}</span>`;
+      document.getElementById('dash-pet-icon').innerHTML = `<i class="fas ${icon}"></i>`;
+      document.getElementById('health-pet-icon').innerHTML = `<i class="fas ${icon}"></i>`;
+      document.getElementById('dash-pet-img').src = petImages[app.pet.type] || petImages.Dog;
+    }
+
+    function renderHealth() {
+      const bmi = calcBMI();
+      setText('health-bmi', `${bmi.score} - ${bmi.status}`);
+      setText('bmi-advice', `${app.pet.name}'s ideal weight target is around ${bmi.ideal} kg. Keep monthly vet checks for accurate body condition scoring.`);
+      document.getElementById('vaccine-list').innerHTML = app.vaccines.map(v => `<li><strong>${v}</strong><span>Reminder active</span></li>`).join('');
+      document.getElementById('medicine-list').innerHTML = app.medicines.map(m => `<li><strong>${m}</strong><span>Follow vet instructions</span></li>`).join('');
+      document.getElementById('prescription-text').value = app.prescription;
+    }
+
+    function renderCalendar() {
+      const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const eventDays = [21, 24, 28];
+      document.getElementById('calendar-grid').innerHTML = days.map(d => `<div class="calendar-day">${d}</div>`).join('') + Array.from({ length: 30 }, (_, i) => {
+        const day = i + 1;
+        return `<button class="calendar-date ${eventDays.includes(day) ? 'has-event' : ''}" onclick="selectCalendarDate(${day}, this)">${day}</button>`;
+      }).join('');
+      setText('calendar-event', app.appointment || 'Click a date to schedule an appointment.');
+    }
+
+    function selectCalendarDate(day, el) {
+      document.querySelectorAll('.calendar-date').forEach(d => d.classList.remove('active'));
+      el.classList.add('active');
+      app.appointment = `${app.pet.name} appointment scheduled on 2026-05-${String(day).padStart(2, '0')} at 10:30 AM`;
+      persist();
+      setText('calendar-event', app.appointment);
+      setText('dash-next-appt', app.appointment);
+      toast('Appointment date selected.');
+    }
+
+    function addVaccine() { const v = val('new-vaccine'); if(v) { app.vaccines.push(`${v} - due next month`); document.getElementById('new-vaccine').value=''; persist(); renderHealth(); toast('Vaccine added.'); } }
+    function addMedicine() { const m = val('new-medicine'); if(m) { app.medicines.push(m); document.getElementById('new-medicine').value=''; persist(); renderHealth(); toast('Medicine added.'); } }
+    function savePrescription() { app.prescription = val('prescription-text'); persist(); toast('Prescription saved.'); }
+
+    function renderTraining() {
+      const base = app.pet.type === 'Cat' ? ['Litter routine', 'Carrier comfort', 'Scratch-post redirection'] : app.pet.type === 'Parrot' ? ['Step-up command', 'Recall to perch', 'Gentle handling'] : ['Name recall', 'Sit and stay', 'Loose leash walk'];
+      const breed = app.pet.breed || app.pet.type;
+      document.getElementById('training-list').innerHTML = base.concat([`${breed} enrichment`, 'Reward-based calm greeting', 'Daily social confidence']).map((t, i) => `<div class="card"><h3>${i + 1}. ${t}</h3><p class="muted">Recommended for ${app.pet.type} - ${breed}. Practice 10 to 15 minutes daily with treats, praise, and rest breaks.</p><button class="btn btn-secondary btn-small" onclick="toast('Training marked for today.')">Mark Done</button></div>`).join('');
+    }
+
+    function renderProducts() {
+      document.getElementById('product-list').innerHTML = products.map(p => `<div class="pet-card"><div class="pet-image"><img src="${p.img}" alt="${p.name}"></div><div class="pet-info"><h3>${p.name}</h3><p class="muted">${money.format(p.price)}</p><button class="btn btn-primary" style="width:100%" onclick="orderProduct('${p.name}', ${p.price})">Place Order</button></div></div>`).join('');
+    }
+    function orderProduct(name, price) { app.expenses.push({ title: `Order: ${name}`, amount: price }); persist(); logBackend('/api/orders', { name, price, owner: app.owner.email, pet: app.pet.name }); renderExpenses(); toast(`${name} order placed and expense added.`); }
+
+    function renderExpenses() {
+      const total = app.expenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+      setText('expense-total', money.format(total));
+      setText('dash-expense', money.format(total));
+      document.getElementById('expense-list').innerHTML = app.expenses.map(e => `<li><strong>${e.title}</strong><span>${money.format(e.amount)}</span></li>`).join('');
+    }
+    function addExpense() { const title = val('expense-title'); const amount = Number(val('expense-amount')); if(title && amount) { app.expenses.push({ title, amount }); document.getElementById('expense-title').value=''; document.getElementById('expense-amount').value=''; persist(); renderExpenses(); toast('Expense added.'); } }
+
+    function renderCaregivers() {
+      const city = val('care-location').toLowerCase();
+      const service = val('care-service');
+      const list = caregivers.filter(c => (!city || c.city.toLowerCase().includes(city)) && (service === 'Any Service' || c.role === service));
+      document.getElementById('caregiver-list').innerHTML = (list.length ? list : caregivers).map(c => `<div class="pet-card"><div class="pet-image"><img src="${c.img}" alt="${c.name}"></div><div class="pet-info"><h3>${c.name}</h3><div class="pet-meta"><span><i class="fas fa-user-nurse"></i> ${c.role}</span><span><i class="fas fa-star" style="color:gold"></i> ${c.rating}</span><span>${money.format(c.price)}/day</span></div><p>${c.bio}</p><button class="btn btn-primary" style="width:100%" onclick="viewCaregiver('${c.name}')">View Profile</button></div></div>`).join('');
+    }
+    function viewCaregiver(name) { const c = caregivers.find(x => x.name === name); openModal(c.name, `<img class="avatar" src="${c.img}" alt="${c.name}" style="width:82px;height:82px;margin-bottom:12px"><p><strong>Service:</strong> ${c.role}</p><p><strong>Location:</strong> ${c.city}</p><p><strong>Contact:</strong> ${c.contact}</p><p><strong>Rate:</strong> ${money.format(c.price)}/day</p><p>${c.bio}</p><div class="cta-buttons"><button class="btn btn-primary" onclick="hireCaregiver('${c.name}')">Hire Them</button><button class="btn btn-secondary" onclick="openGoogleMap('${c.city}')">View Location</button></div>`); }
+    function hireCaregiver(name) { logBackend('/api/caregiver-hires', { caregiver: name, owner: app.owner, pet: app.pet }); toast(`${name} hired. Contact details shared in profile.`); }
+
+    function renderCommunity() {
+      document.getElementById('community-feed').innerHTML = posts.map((p, i) => `<article class="post"><div class="post-header"><img class="avatar" src="https://randomuser.me/api/portraits/${i % 2 ? 'men' : 'women'}/${32+i}.jpg" alt="${p.user}"><div><h3>${p.user}</h3><p class="muted">${p.time}</p></div></div><p>${p.text}</p><div class="post-images"><img src="${p.img}" alt="Pet community post"></div><div class="post-actions"><button class="btn btn-muted btn-small" onclick="toast('Liked post.')"><i class="far fa-heart"></i> Like</button><button class="btn btn-muted btn-small" onclick="toggleComments(${i})"><i class="far fa-comment"></i> Comments</button><button class="btn btn-muted btn-small" onclick="toast('Post shared.')"><i class="fas fa-share"></i> Share</button></div><div class="comments" id="comments-${i}">${p.comments.map(c => formatComment(c)).join('')}<div class="comment-row"><input class="form-control" id="comment-input-${i}" placeholder="Write a comment"><button class="btn btn-primary btn-small" onclick="addComment(${i})">Comment</button></div></div></article>`).join('');
+    }
+    function toggleComments(i) { document.getElementById(`comments-${i}`).classList.toggle('open'); }
+    function addComment(i) {
+      const input = document.getElementById(`comment-input-${i}`);
+      if(input.value.trim()) {
+        const comment = input.value.trim();
+        posts[i].comments.push(comment);
+        posts[i].comments.push(`PetChat AI: ${buildCommunityAiReply(comment, posts[i].text)}`);
+        input.value='';
+        renderCommunity();
+        document.getElementById(`comments-${i}`).classList.add('open');
+      }
+    }
+    function addPost() { const text = val('new-post'); if(text) { posts.unshift({ user: app.owner.name || 'PawPal Member', time: 'Just now', text, img: petImages[app.pet.type] || petImages.Dog, comments: [] }); document.getElementById('new-post').value=''; renderCommunity(); toast('Post added.'); } }
+    function formatComment(comment) {
+      const safe = escapeHtml(comment);
+      if(safe.startsWith('PetChat AI:')) return `<p><strong>PetChat AI:</strong> ${safe.replace('PetChat AI:', '').trim()}</p>`;
+      return `<p><strong>Member:</strong> ${safe}</p>`;
+    }
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+    function buildCommunityAiReply(comment, postText) {
+      const question = comment.trim();
+      const context = `${comment} ${postText}`.toLowerCase();
+      const asked = question.replace(/[?.!]+$/g, '');
+      const hasAny = words => words.some(word => context.includes(word));
+
+      if(hasAny(['blood', 'seizure', 'poison', 'not breathing', 'collapse', 'unconscious'])) {
+        return `This sounds urgent. Please contact an emergency veterinarian now, keep the pet calm, and do not give food or medicine unless the vet tells you. Carry photos, videos, medicine packets, or anything the pet may have eaten.`;
+      }
+      if(hasAny(['vomit', 'vomiting', 'loose motion', 'diarrhea', 'poop', 'stool', 'fever', 'cough', 'limp', 'pain', 'weak', 'sleepy', 'sick'])) {
+        return `For "${asked}", first note when it started, how many times it happened, appetite, water intake, stool/urine changes, and energy level. Offer water, avoid human medicine, and book a vet appointment if it repeats, lasts more than a day, or the pet looks weak. Go urgently if there is blood, repeated vomiting, breathing trouble, or collapse.`;
+      }
+      if(hasAny(['itch', 'itching', 'skin', 'rash', 'hair fall', 'coat', 'tick', 'flea', 'smell', 'bath', 'groom'])) {
+        return `For "${asked}", check the skin for ticks, fleas, redness, wounds, dandruff, or hair loss. Use only pet-safe shampoo, clean the bedding, and avoid applying human creams. If itching is severe, skin is bleeding, there is bad smell, or it continues for a few days, book a vet visit.`;
+      }
+      if(hasAny(['vaccine', 'vaccination', 'rabies', 'booster', 'dhpp', 'injection'])) {
+        return `For "${asked}", keep rabies and core vaccine records updated and set reminders before the due date. If a vaccine is missed, do not guess the schedule; ask the vet for the catch-up plan. Carry the pet licence number and previous vaccine record to the appointment.`;
+      }
+      if(hasAny(['medicine', 'dose', 'tablet', 'syrup', 'prescription', 'antibiotic', 'painkiller'])) {
+        return `For "${asked}", give only vet-prescribed medicine and the exact dose. Do not use human painkillers or leftover antibiotics. If the pet vomits after medicine, becomes unusually sleepy, has swelling, or breathes differently, contact the vet quickly.`;
+      }
+      if(hasAny(['food', 'diet', 'eat', 'eating', 'meal', 'treat', 'hungry', 'weight', 'water', 'drink'])) {
+        return `For "${asked}", use fixed meal portions, clean water, and pet-safe food for the pet type and age. Avoid sudden diet changes and table scraps. If the pet refuses food for a full day, refuses water, vomits, or loses weight quickly, book a vet appointment.`;
+      }
+      if(hasAny(['training', 'train', 'bark', 'bite', 'recall', 'sit', 'stay', 'leash', 'toilet', 'potty', 'obedience'])) {
+        return `For "${asked}", start with short 10-minute reward-based sessions. Practice in a quiet place first, reward immediately, and repeat daily. For barking, biting, or leash pulling, redirect calmly and reward the behavior you want instead of punishing.`;
+      }
+      if(hasAny(['travel', 'hotel', 'park', 'restaurant', 'cafe', 'location', 'where', 'trip'])) {
+        return `For "${asked}", check pet-friendly places in PawPal Travel, then call the hotel or restaurant to confirm pet type, weight limit, extra charges, vaccination proof, and walking area. Carry food, leash/carrier, water bowl, medicines, and vaccine record.`;
+      }
+      if(hasAny(['adopt', 'adoption', 'meet', 'shelter'])) {
+        return `For "${asked}", check the pet's age, breed/type, vaccination status, temperament, and shelter location before meeting. Use the Meet the Pet form with your name, phone number, date, and time, then ask about food habits and medical history.`;
+      }
+      if(hasAny(['doctor', 'vet', 'appointment', 'clinic', 'video call', 'call'])) {
+        return `For "${asked}", use Doctor Appointment and choose online video if you need quick advice, or offline clinic if the pet needs physical checking. Keep weight, age, symptoms, vaccine details, medicine list, and photos/videos ready for the doctor.`;
+      }
+
+      return `For "${asked}", here is the safest PawPal advice: check the pet's age, type, breed, appetite, water intake, stool/urine, activity, and any recent food, travel, medicine, or environment change. If the issue is new, painful, repeated, or getting worse, book a vet appointment. For care questions, share one more detail like pet type, age, and how long it has been happening so the advice can be more exact.`;
+    }
+
+    function renderAdoption() {
+      document.getElementById('adoption-list').innerHTML = adoptionPets.map(p => `<div class="pet-card"><div class="pet-image"><img src="${p.img}" alt="${p.name}"></div><div class="pet-info"><h3>${p.name}</h3><div class="pet-meta"><span><i class="fas ${typeIcons[p.type] || 'fa-paw'}"></i> ${p.breed}</span><span><i class="fas fa-birthday-cake"></i> ${p.age}</span><span><i class="fas fa-location-dot"></i> ${p.city}</span></div><p>${p.name} is ready for adoption through a local shelter in ${p.city}.</p><button class="btn btn-primary" style="width:100%" onclick="meetPet('${p.name}')">Meet ${p.name}</button></div></div>`).join('');
+    }
+    function meetPet(name) {
+      const p = adoptionPets.find(x => x.name === name);
+      openModal(`Meet ${p.name}`, `<p><strong>Age:</strong> ${p.age}</p><p><strong>Location:</strong> ${p.city}, India</p><p><strong>Breed:</strong> ${p.breed}</p><p><strong>Type:</strong> ${p.type}</p><p><strong>Pet name:</strong> ${p.name}</p><div class="form-grid"><div class="form-group"><label>Your Name</label><input class="form-control" id="meet-name" value="${app.owner.name || ''}" placeholder="Enter your name"></div><div class="form-group"><label>Phone Number</label><input class="form-control" id="meet-phone" value="${app.owner.phone || ''}" placeholder="+91 phone number"></div><div class="form-group"><label>Meeting Date</label><input class="form-control" id="meet-date" type="date"></div><div class="form-group"><label>Meeting Time</label><input class="form-control" id="meet-time" type="time"></div></div><div class="cta-buttons"><button class="btn btn-primary" onclick="confirmMeet('${p.name}')">Confirm Meet the Pet</button><button class="btn btn-secondary" onclick="openGoogleMap('${p.name} adoption shelter, ${p.city}')">View Shelter Map</button></div>`);
+    }
+    function confirmMeet(name) {
+      if(!val('meet-name') || !val('meet-phone') || !val('meet-date') || !val('meet-time')) return toast('Please enter name, phone, date, and time.');
+      logBackend('/api/adoption-meetings', { pet: name, customer: val('meet-name'), phone: val('meet-phone'), date: val('meet-date'), time: val('meet-time') });
+      toast(`Meeting request sent for ${name}.`);
+      closeModal();
+    }
+
+    function renderTravel() {
+      const city = val('travel-location') || 'Chennai';
+      const type = val('travel-type');
+      const places = [
+        { name: 'Paws & Relax Hotel', type: 'Hotels', city, rating: 4.8, rent: 4200, facilities: ['Pet bed', 'walking support', 'room service bowls', 'vet-on-call'], detail: 'Premium pet-friendly rooms with pet bed, walking support, and room service bowls.', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80' },
+        { name: 'The Barking Bistro', type: 'Restaurants', city, rating: 4.5, detail: 'Outdoor seating, water station, and pet snack menu.', img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80' },
+        { name: 'Central Bark Park', type: 'Parks', city, rating: 4.7, detail: 'Open play space, shaded benches, and waste stations.', img: 'https://images.unsplash.com/photo-1470114716159-e389f8712fda?auto=format&fit=crop&w=900&q=80' },
+        { name: 'Tail Trails Resort', type: 'Hotels', city, rating: 4.6, rent: 5600, facilities: ['Private lawn', 'pet pool', 'trainer session', 'grooming desk'], detail: 'Weekend pet resort with private lawn, pet pool, and family rooms.', img: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80' }
+      ].filter(p => type === 'All Places' || p.type === type);
+      setText('travel-map-title', `Pet-friendly places near ${city}, India`);
+      updateMapFrame('travel-map-frame', `${city}, India pet friendly hotels restaurants parks`);
+      document.getElementById('travel-results').innerHTML = places.map(p => `<div class="pet-card"><div class="pet-image"><img src="${p.img}" alt="${p.name}"></div><div class="pet-info"><h3>${p.name}</h3><div class="pet-meta"><span>${p.type}</span><span><i class="fas fa-star" style="color:gold"></i> ${p.rating}</span><span>${p.city}</span>${p.rent ? `<span>${money.format(p.rent)}/night</span>` : ''}</div><p>${p.detail}</p><div class="cta-buttons"><button class="btn btn-secondary btn-small" onclick="showPlaceDetails('${p.name}', '${p.type}', '${p.city}', ${p.rating}, '${p.detail}', ${p.rent || 0}, '${(p.facilities || []).join(', ')}')">View Details</button>${p.type === 'Hotels' ? `<button class="btn btn-primary btn-small" onclick="openHotelBooking('${p.name}', '${p.city}', ${p.rent}, '${(p.facilities || []).join(', ')}')">Book Room</button>` : ''}<button class="btn btn-primary btn-small" onclick="openGoogleMap('${p.name}, ${p.city}')">Directions</button></div></div></div>`).join('');
+    }
+
+    function showPlaceDetails(name, type, city, rating, detail, rent, facilities) {
+      openModal(name, `<p>${detail}</p><p><strong>Type:</strong> ${type}</p><p><strong>Location:</strong> ${city}, India</p><p><strong>Rating:</strong> ${rating}</p>${rent ? `<p><strong>Room rent:</strong> ${money.format(rent)} per night</p><p><strong>Facilities:</strong> ${facilities}</p><button class="btn btn-primary" onclick="openHotelBooking('${name}', '${city}', ${rent}, '${facilities}')">Book Room</button>` : ''}`);
+    }
+
+    function openHotelBooking(name, city, rent, facilities) {
+      openModal(`Book ${name}`, `
+        <p class="muted">Enter booking details for this pet-friendly hotel.</p>
+        <div class="form-grid">
+          <div class="form-group"><label>Detail Name</label><input class="form-control" id="booking-name" value="${app.owner.name || ''}" placeholder="Customer name"></div>
+          <div class="form-group"><label>Pet Type</label><input class="form-control" id="booking-pet-type" value="${app.pet.type}" placeholder="Dog, Cat..."></div>
+          <div class="form-group"><label>No. of Days</label><input class="form-control" id="booking-days" type="number" min="1" value="1" oninput="updateBookingTotal(${rent})"></div>
+          <div class="form-group"><label>Room</label><select class="form-control" id="booking-room" onchange="updateBookingTotal(${rent})"><option value="Standard Pet Room">Standard Pet Room</option><option value="Deluxe Pet Room">Deluxe Pet Room</option><option value="Family Pet Suite">Family Pet Suite</option></select></div>
+          <div class="form-group"><label>Room Rent</label><input class="form-control" id="booking-rent" value="${money.format(rent)} / night" readonly></div>
+          <div class="form-group"><label>Facilities</label><input class="form-control" id="booking-facilities" value="${facilities}" readonly></div>
+        </div>
+        <div class="stat" style="margin-bottom:14px"><small>Total Room Rent</small><strong id="booking-total">${money.format(rent)}</strong></div>
+        <div class="cta-buttons"><button class="btn btn-primary" onclick="confirmHotelBooking('${name}', '${city}', ${rent})">Confirm Booking</button><button class="btn btn-secondary" onclick="openGoogleMap('${name}, ${city}')">View Map</button></div>
+      `);
+    }
+
+    function updateBookingTotal(rent) {
+      const days = Number(val('booking-days')) || 1;
+      const room = val('booking-room');
+      const multiplier = room === 'Family Pet Suite' ? 1.45 : room === 'Deluxe Pet Room' ? 1.2 : 1;
+      setText('booking-total', money.format(Math.round(rent * days * multiplier)));
+    }
+
+    function confirmHotelBooking(name, city, rent) {
+      const customer = val('booking-name') || app.owner.name || 'Guest';
+      const petType = val('booking-pet-type') || app.pet.type;
+      const days = Number(val('booking-days')) || 1;
+      const room = val('booking-room') || 'Standard Pet Room';
+      const multiplier = room === 'Family Pet Suite' ? 1.45 : room === 'Deluxe Pet Room' ? 1.2 : 1;
+      const total = Math.round(rent * days * multiplier);
+      app.expenses.push({ title: `Hotel booking: ${name}`, amount: total });
+      persist();
+      logBackend('/api/bookings', { hotel: name, city, customer, petType, days, room, total });
+      renderExpenses();
+      openModal('Booking Confirmed', `<p><strong>${name}</strong> is booked for ${customer}.</p><p><strong>Pet type:</strong> ${petType}</p><p><strong>Room:</strong> ${room}</p><p><strong>Days:</strong> ${days}</p><p><strong>Total rent:</strong> ${money.format(total)}</p><p><strong>Location:</strong> ${city}, India</p><p class="muted">This has also been added to expenses.</p><button class="btn btn-primary" onclick="openGoogleMap('${name}, ${city}')">Open Map</button>`);
+    }
+
+    function renderDoctors() {
+      document.getElementById('doctor-list').innerHTML = doctors.map(d => `<div class="pet-card"><div class="pet-image"><img src="${d.photo}" alt="${d.name}"></div><div class="pet-info"><h3>${d.name}</h3><div class="pet-meta"><span>${d.degree}</span><span>${d.exp} yrs exp</span><span><i class="fas fa-star" style="color:gold"></i> ${d.rating}</span></div><p>${d.clinic}, ${d.city}</p><button class="btn btn-primary" style="width:100%" onclick="viewDoctor('${d.name}')">View Doctor</button></div></div>`).join('');
+    }
+    function viewDoctor(name) { const d = doctors.find(x => x.name === name); openModal(d.name, `<img class="avatar" src="${d.photo}" alt="${d.name}" style="width:82px;height:82px;margin-bottom:12px"><p><strong>Degree:</strong> ${d.degree}</p><p><strong>Experience:</strong> ${d.exp} years</p><p><strong>Rating:</strong> ${d.rating}</p><p><strong>Clinic:</strong> ${d.clinic}, ${d.city}</p><div class="grid-2" style="margin-top:14px"><button class="btn btn-primary" onclick="doctorMode('${d.name}','online')">Online Slot</button><button class="btn btn-secondary" onclick="doctorMode('${d.name}','offline')">Offline Slot</button></div><div id="doctor-slot-area" style="margin-top:14px"></div>`); }
+    function doctorMode(name, mode) {
+      const d = doctors.find(x => x.name === name);
+      const area = document.getElementById('doctor-slot-area');
+      const slots = ['10:00 AM', '12:30 PM', '4:00 PM', '6:30 PM'];
+      const slotButtons = slots.map(s => `<button class="btn btn-muted btn-small" onclick="bookDoctor('${name}','${mode}','${s}')">${s}</button>`).join('');
+      const onlineActions = `<div class="cta-buttons" style="margin-top:12px"><button class="btn btn-primary" onclick="connectDoctor('call', '${name}')"><i class="fas fa-phone"></i> Call</button><button class="btn btn-primary" onclick="connectDoctor('video', '${name}')"><i class="fas fa-video"></i> Video Call</button></div>`;
+      const offlineActions = `<button class="btn btn-primary" style="margin-top:12px" onclick="openGoogleMap('${d.clinic}, ${d.city}')">Directions to Clinic</button>`;
+      area.innerHTML = `<h4>${mode === 'online' ? 'Online consultation' : 'Clinic visit'} slots</h4><div class="cta-buttons">${slotButtons}</div>${mode === 'online' ? onlineActions : offlineActions}`;
+    }
+    function bookDoctor(name, mode, slot) { app.appointment = `${name} ${mode} appointment booked at ${slot}`; persist(); renderProfile(); toast(app.appointment); }
+    function connectDoctor(kind, doctorName) {
+      if(kind === 'video') return startVideoConsultation(doctorName);
+      openModal('Doctor Call', `<p><strong>${doctorName}</strong> is being connected by voice call.</p><p class="muted">Keep your phone nearby and share ${app.pet.name}'s symptoms, vaccine record, medicine list, and prescription notes.</p><button class="btn btn-primary" onclick="toast('Voice call connected.')">Start Call</button>`);
+    }
+
+    async function startVideoConsultation(doctorName) {
+      stopCamera();
+      openModal('Video Consultation', `<div class="video-call"><video id="doctor-video" autoplay playsinline muted></video><div class="video-status" id="video-status">Requesting camera permission for ${doctorName}...</div></div><div class="cta-buttons"><button class="btn btn-primary" onclick="toggleMic()"><i class="fas fa-microphone"></i> Toggle Mic</button><button class="btn btn-danger" onclick="stopCamera(); closeModal();">End Video Call</button></div><p class="muted">Allow camera permission when the browser asks. Some browsers only allow camera on localhost or https, so use the local preview link if file mode blocks it.</p>`);
+      const status = document.getElementById('video-status');
+      const video = document.getElementById('doctor-video');
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        status.textContent = 'Camera access is not available in this browser mode. Open the site through localhost or https and try Video Call again.';
+        return;
+      }
+      try {
+        activeCameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        video.srcObject = activeCameraStream;
+        status.textContent = `${doctorName} video consultation connected. Camera is on.`;
+        toast('Camera enabled for video consultation.');
+      } catch(error) {
+        status.textContent = 'Camera permission was denied or blocked. Please allow camera access in the browser and try again.';
+      }
+    }
+
+    function stopCamera() {
+      if(activeCameraStream) {
+        activeCameraStream.getTracks().forEach(track => track.stop());
+        activeCameraStream = null;
+      }
+    }
+
+    function toggleMic() {
+      if(!activeCameraStream) return toast('Camera call is not active.');
+      activeCameraStream.getAudioTracks().forEach(track => track.enabled = !track.enabled);
+      const muted = activeCameraStream.getAudioTracks().every(track => !track.enabled);
+      toast(muted ? 'Microphone muted.' : 'Microphone on.');
+    }
+
+    function renderActivities() { document.getElementById('activity-list').innerHTML = app.activities.map(a => `<li><strong>${a}</strong></li>`).join(''); }
+    function addActivity() { const name = val('activity-name'); const mins = val('activity-mins'); if(name && mins) { app.activities.unshift(`Today - ${name} - ${mins} mins`); document.getElementById('activity-name').value=''; document.getElementById('activity-mins').value=''; persist(); renderActivities(); toast('Activity logged.'); } }
+
+    function toggleChat(force) { document.getElementById('chat-window').classList.toggle('open', force ?? !document.getElementById('chat-window').classList.contains('open')); }
+    function sendChat() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if(!text) return;
+      addBubble(text, 'user');
+      input.value = '';
+      const answer = buildPetChatReply(text);
+      addBubble(answer, '');
+    }
+
+    function buildPetChatReply(message) {
+      const lower = message.toLowerCase();
+      const pet = `${app.pet.name}, your ${app.pet.age}-year-old ${app.pet.breed} ${app.pet.type}`;
+      const emergency = lower.includes('blood') || lower.includes('seizure') || lower.includes('poison') || lower.includes('not breathing') || lower.includes('collapse') || lower.includes('unconscious');
+      const hasAny = words => words.some(word => lower.includes(word));
+      if(emergency) {
+        return `I am sorry you are dealing with this. For ${pet}, this can be urgent.\n\nWhat to do now:\n1. Contact the nearest emergency veterinarian immediately.\n2. Keep your pet calm and avoid food or medicine unless a vet instructs it.\n3. Carry any packaging, photos, or notes related to the issue.\n\nI can help you organize symptoms for the doctor, but emergency care should come first.`;
+      }
+      if(hasAny(['diet', 'food', 'eat', 'meal', 'feeding', 'hungry', 'treat', 'weight'])) {
+        return `For ${pet}, I would handle food and diet in a measured, safe way.\n\nRecommended steps:\n1. Use fixed meal portions based on body weight (${app.pet.weight} kg).\n2. Avoid table scraps and high-calorie treats.\n3. Choose food formulated for ${app.pet.type}s and suitable for the breed/activity level.\n4. If weight control is the goal, track weight weekly and avoid sudden fasting.\n\nIf your pet has stopped eating completely, is vomiting, seems weak, or refuses water, please book a vet appointment promptly.`;
+      }
+      if(hasAny(['vaccine', 'vaccination', 'rabies', 'dhpp', 'booster', 'injection'])) {
+        return `For ${pet}, keep the vaccination record updated and set reminders before each due date.\n\nCurrent saved record:\n${app.vaccines[0] || 'No vaccine saved yet'}\n\nIn India, rabies vaccination is especially important. If any dose is delayed, do not restart the schedule on your own; ask the vet for the correct catch-up plan.`;
+      }
+      if(hasAny(['medicine', 'dose', 'tablet', 'syrup', 'prescription', 'antibiotic', 'painkiller'])) {
+        return `For medicines, please use only the dose prescribed by a veterinarian.\n\nCurrent saved medicine note:\n${app.medicines[0] || 'No medicine saved yet'}\n\nAvoid human painkillers or antibiotics unless a vet specifically approves them. If your pet vomits after a dose, becomes unusually sleepy, refuses food, develops swelling, or has breathing trouble, contact the vet promptly.`;
+      }
+      if(hasAny(['training', 'train', 'bite', 'bark', 'command', 'sit', 'stay', 'leash', 'obedience', 'toilet', 'potty'])) {
+        return `For ${pet}, keep training short, positive, and consistent.\n\nA good plan:\n1. Name recall\n2. Calm sit\n3. Stay\n4. Leash manners\n5. One breed-specific enrichment activity\n\nUse 10-minute sessions and reward the exact behavior you want. Avoid punishment because it can increase fear, stress, and confusion.`;
+      }
+      if(hasAny(['skin', 'itch', 'itching', 'rash', 'hair fall', 'coat', 'tick', 'flea', 'groom', 'bath', 'smell'])) {
+        return `For ${pet}, skin and coat issues need gentle care and careful observation.\n\nTry this:\n1. Check for ticks, fleas, redness, wounds, or dandruff.\n2. Use only pet-safe shampoo and avoid frequent bathing.\n3. Keep bedding clean and dry.\n4. Note any new food, product, park visit, or medicine.\n5. Book a vet visit if itching is severe, skin is bleeding, there is hair loss, bad smell, swelling, or the problem lasts more than a few days.`;
+      }
+      if(hasAny(['vomit', 'vomiting', 'loose motion', 'diarrhea', 'poop', 'stool', 'urine', 'pee', 'cough', 'fever', 'limp', 'pain', 'sleepy', 'weak'])) {
+        return `For ${pet}, symptoms should be tracked by time, severity, food/water intake, stool or urine change, and energy level.\n\nSafe next steps:\n1. Keep fresh water available.\n2. Avoid giving human medicine.\n3. Save photos or videos of the symptom for the doctor.\n4. Use Doctor Appointment if symptoms continue, repeat, or worsen.\n\nGo urgently if there is breathing trouble, repeated vomiting, blood, severe weakness, seizure, collapse, or suspected poisoning.`;
+      }
+      if(hasAny(['travel', 'hotel', 'room', 'restaurant', 'park', 'trip'])) {
+        return `For travel with ${pet}, confirm the hotel policy before booking.\n\nCheck these details:\n1. Allowed pet type and weight limit\n2. Room cleaning fee or deposit\n3. Walking area and pet relief zone\n4. Vaccination proof requirement\n5. Emergency vet access nearby\n\nCarry food, water bowl, leash or carrier, bedding, medicines, and vaccination records. PawPal Travel can book a room and add the rent to expenses.`;
+      }
+      if(hasAny(['appointment', 'doctor', 'vet', 'clinic', 'video call', 'call'])) {
+        return `For ${pet}, a vet appointment is recommended if symptoms are new, recurring, painful, or affecting food, water, urine, stool, breathing, or energy.\n\nIn PawPal, use Doctor Appointment to choose an online call/video slot or an offline clinic visit. Bring weight details, vaccine history, medicines, and photos or videos of the concern.`;
+      }
+      if(hasAny(['comment', 'post', 'community', 'reply', 'share', 'owner'])) {
+        return `For community comments, keep the reply helpful and specific.\n\nYou can write:\n"Thanks for sharing. For ${app.pet.type}s like ${app.pet.name}, I would track the symptom, avoid home medicine, and check with a vet if it continues. Please share age, food change, and how long it has been happening."\n\nIf the post is about an emergency, advise the owner to contact a veterinarian immediately instead of waiting for comments.`;
+      }
+      if(hasAny(['adopt', 'adoption', 'meet', 'shelter'])) {
+        return `For adoption, first check the pet's age, breed/type, vaccination status, temperament, location, and meeting time.\n\nBefore meeting, prepare:\n1. Your name and phone number\n2. Visit date and time\n3. Questions about food, health, and behavior\n4. A plan for safe transport home\n\nUse the Meet the Pet button in Adoption to schedule the visit.`;
+      }
+      return `Here is a helpful answer for ${pet}:\n\n1. Check whether this is about health, food, training, travel, adoption, medicine, vaccine, or behavior.\n2. For anything medical, note when it started, how often it happens, appetite, water intake, stool/urine, and energy.\n3. Do not give human medicine unless a veterinarian says so.\n4. If the issue is new, painful, repeated, or getting worse, book a doctor appointment in PawPal.\n\nYou asked: "${message}". Tell me one more detail, such as how long it has been happening or what changed recently, and I will guide the next step.`;
+    }
+    function addBubble(text, cls) { const b = document.createElement('div'); b.className = `bubble ${cls}`; b.textContent = text; document.getElementById('chat-body').appendChild(b); b.scrollIntoView({ behavior: 'smooth', block: 'end' }); }
+
+    function updateMapFrame(id, query) {
+      const frame = document.getElementById(id);
+      if(frame) frame.src = mapEmbedUrl(query || 'India');
+    }
+    function openGoogleMap(query) {
+      const target = query || 'India';
+      const embedUrl = mapEmbedUrl(target);
+      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(target)}`;
+      openModal('Map', `<div class="map-box has-live-map" style="min-height:360px"><iframe class="map-frame" title="Google Maps preview" loading="lazy" src="${embedUrl}"></iframe><div class="map-pin"><strong>${target}</strong><p class="muted">Google Maps preview loaded for this India location.</p><a class="btn btn-primary btn-small" href="${mapsUrl}" target="_blank" rel="noopener">Open full Google Maps</a></div></div>`);
+    }
+    function mapEmbedUrl(query) {
+      return `https://www.google.com/maps?q=${encodeURIComponent(query || 'India')}&output=embed`;
+    }
+    function openModal(title, html) { setText('modal-title', title); document.getElementById('modal-content').innerHTML = html; document.getElementById('modal').classList.add('open'); }
+    function closeModal() { stopCamera(); document.getElementById('modal').classList.remove('open'); }
+    function val(id) { return document.getElementById(id)?.value?.trim() || ''; }
+    function setText(id, text) { const el = document.getElementById(id); if(el) el.textContent = text; }
+    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); }
+    function updateAccessState() { document.body.classList.toggle('details-only', app.loggedIn && !app.profileComplete); }
+    function persistLocal() {
+      try {
+        localStorage.setItem('pawpal.complete.v1', JSON.stringify(currentState()));
+      } catch(e) {}
+    }
+    function persist() {
+      persistLocal();
+      syncBackendSoon();
+    }
+    function restore() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('pawpal.complete.v1') || '{}');
+        applyState(saved);
+      } catch(e) {}
+    }
+
+    function hydrateInputs() {
+      document.getElementById('pet-type').value = app.pet.type;
+      document.getElementById('pet-breed').value = app.pet.breed;
+      document.getElementById('pet-name').value = app.pet.name;
+      document.getElementById('pet-age').value = app.pet.age;
+      document.getElementById('pet-weight').value = app.pet.weight;
+      document.getElementById('pet-licence').value = app.pet.licence;
+      document.getElementById('pet-location').value = app.pet.location;
+      document.getElementById('pet-concern').value = app.pet.concern;
+    }
+
+    if('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    restore();
+    const continueButton = document.getElementById('continue-pet-details');
+    if(continueButton) continueButton.onclick = openPetDetails;
+    hydrateInputs();
+    updateAccessState();
+    renderAll();
+    initBackend();
+  </script>
+</body>
+</html>
